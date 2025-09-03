@@ -1,0 +1,380 @@
+{
+	"info": {
+		"_postman_id": "8bf48baa-3562-4b70-abad-8a9d5e4ea638",
+		"name": "CRM",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "2510974"
+	},
+	"item": [
+		{
+			"name": "Register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"username\": \"john\", \"password\": \"123456\" }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:5000/api/auth/register",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"username\": \"john\",\r\n  \"password\": \"123456\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Customer",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc0NDgzLCJleHAiOjE3NTY4NzgwODN9.b48aSCH3_CH9mSUTQJQa9hF1JFW-8oTi1l8UPhUVYJ4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"name\": \"ACME Corp\", \"contact_info\": \"acme@example.com\" }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/customers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"customers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Customers",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc0NDgzLCJleHAiOjE3NTY4NzgwODN9.b48aSCH3_CH9mSUTQJQa9hF1JFW-8oTi1l8UPhUVYJ4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/customers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"customers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Customer",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc0NDgzLCJleHAiOjE3NTY4NzgwODN9.b48aSCH3_CH9mSUTQJQa9hF1JFW-8oTi1l8UPhUVYJ4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Updated Corp\",\r\n  \"status\": \"inactive\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/customers/68b7d148c1aa1caaa83119be",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"customers",
+						"68b7d148c1aa1caaa83119be"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Customer",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc0NDgzLCJleHAiOjE3NTY4NzgwODN9.b48aSCH3_CH9mSUTQJQa9hF1JFW-8oTi1l8UPhUVYJ4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/customers/68b7d21e5f2157c0c23dc9cd",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"customers",
+						"68b7d21e5f2157c0c23dc9cd"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Case",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc0NDgzLCJleHAiOjE3NTY4NzgwODN9.b48aSCH3_CH9mSUTQJQa9hF1JFW-8oTi1l8UPhUVYJ4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"assigned_to\": \"68b7d148c1aa1caaa83119be\",\r\n  \"priority\": \"high\",\r\n  \"status\": \"open\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/cases",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"cases"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all Cases",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc4MTIyLCJleHAiOjE3NTY4ODE3MjJ9.boHDSpin0aUuY87v74uqwDyyWrBLbVeIWPJTZGQX5vA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/cases",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"cases"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get a single case",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc4MTIyLCJleHAiOjE3NTY4ODE3MjJ9.boHDSpin0aUuY87v74uqwDyyWrBLbVeIWPJTZGQX5vA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/cases/68b7d3b3e36bdb316ae417b2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"cases",
+						"68b7d3b3e36bdb316ae417b2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Case",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc4MTIyLCJleHAiOjE3NTY4ODE3MjJ9.boHDSpin0aUuY87v74uqwDyyWrBLbVeIWPJTZGQX5vA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"status\": \"closed\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/cases/68b7d395e36bdb316ae417b0",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"cases",
+						"68b7d395e36bdb316ae417b0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YjdjNjZiMDI1ZGUxM2ViYzIzOGNmOCIsInVzZXJuYW1lIjoiam9obiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU2ODc4MTIyLCJleHAiOjE3NTY4ODE3MjJ9.boHDSpin0aUuY87v74uqwDyyWrBLbVeIWPJTZGQX5vA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/cases/68b7d3b3e36bdb316ae417b2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"cases",
+						"68b7d3b3e36bdb316ae417b2"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
